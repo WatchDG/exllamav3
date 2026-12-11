@@ -168,3 +168,9 @@ models:
     tags: [hf_reference, lfm3, lfm3_vl, conv, attention, swa, vision, small]
     notes: LFM3-VL-2B release (bf16, native tensor names, bundled modeling_lfm3_vl.py); transformers has no native
       LFM3-VL class yet, so the parity test loads the checkpoint's own reference code
+
+  nanbeige-hf:
+    path: nanbeige4.3-3b/hf
+    tags: [hf_reference, nanbeige, attention, small]
+    notes: Nanbeige 4.3-3B release (bf16, native tensor names, bundled modeling_nanbeige.py); transformers has no native
+      Nanbeige class yet, so the parity test loads the checkpoint's own reference code

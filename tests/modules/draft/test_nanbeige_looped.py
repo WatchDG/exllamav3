@@ -503,3 +503,17 @@ def test_dflash2_attach_nanbeige_autosplit_and_reattach(tmp_path):
     draft.attach_to(target)
     assert "export_state_norm_keys" not in draft.draft_verifier_params
     assert draft.input_layer.embed_modules == 1
+
+
+@pytest.mark.nogpu
+def test_nanbeige_default_chat_prompt(tmp_path):
+    # The fallback prompt mirrors the checkpoint's chat template: a ChatML system block with the model's own
+    # default system prompt, the user turn, then the assistant header with the empty think block it opens
+    cfg = Config.from_directory(_write_nanbeige_dir(tmp_path))
+    model = Model.from_config(cfg)
+    p = model.default_chat_prompt("你好")
+    assert p.startswith("<|im_start|>system\n你是南北阁")
+    assert "<|im_start|>user\n你好<|im_end|>\n" in p
+    assert p.endswith("<|im_start|>assistant\n<think>\n")
+    p2 = model.default_chat_prompt("hi", "custom system")
+    assert p2.startswith("<|im_start|>system\ncustom system<|im_end|>\n")

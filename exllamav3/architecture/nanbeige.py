@@ -174,9 +174,12 @@ class NanbeigeModel(LlamaModel):
 
     @override
     def default_chat_prompt(self, prompt: str, system_prompt: str = None) -> str:
-        p = ""
-        if system_prompt:
-            p += f"<|im_start|>system\n{system_prompt}<|im_end|>\n"
+        # Mirrors the checkpoint's chat template (tokenizer_config.json): a ChatML system block carrying the
+        # model's own default system prompt, the user turn, then the assistant header with the empty think
+        # block the template opens
+        if system_prompt is None:
+            system_prompt = "你是南北阁，一款由BOSS直聘自主研发并训练的专业大语言模型。"
+        p = f"<|im_start|>system\n{system_prompt}<|im_end|>\n"
         p += f"<|im_start|>user\n{prompt}<|im_end|>\n"
-        p += f"<|im_start|>assistant\n"
+        p += "<|im_start|>assistant\n<think>\n"
         return p
