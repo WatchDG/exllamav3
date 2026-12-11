@@ -231,6 +231,7 @@ python examples/chat.py -h
 | **dots.llm1**                                     | `Dots1ForCausalLM`                                                            |            |                       |
 | **ERNIE 4.5**                                     | `Ernie4_5_ForCausalLM`<br>`Ernie4_5_MoeForCausalLM`                           |            |                       |
 | **EXAONE 4.0**                                    | `Exaone4ForCausalLM`                                                          |            |                       |
+| **FLUNG 8B**                                       | `FlungModel`                                                                  |            | Flow model (not AR)   |
 | **Gemma 2**                                       | `Gemma2ForCausalLM`                                                           |            |                       |
 | **Gemma 3**                                       | `Gemma3ForCausalLM`<br>`Gemma3ForConditionalGeneration`                       |     ✓     |                       |
 | **Gemma 4**                                       | `Gemma4ForConditionalGeneration`<br>`Gemma4UnifiedForConditionalGeneration`   |     ✓     | E2B/E4B unsupported   |

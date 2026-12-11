@@ -14,6 +14,7 @@ from .dots1 import Dots1Model
 from .ernie4_5 import Ernie4_5Model
 from .ernie4_5_moe import Ernie4_5MoEModel
 from .exaone4 import Exaone4Model
+from .flung import FlungModel
 from .gemma2 import Gemma2Model
 from .gemma3 import Gemma3Model, Gemma3TextModel
 from .gemma4 import Gemma4TextModel, Gemma4UnifiedTextModel
@@ -93,6 +94,7 @@ ARCHITECTURES = {
         Ernie4_5Model,
         Ernie4_5MoEModel,
         Exaone4Model,
+        FlungModel,
         Gemma2Model,
         Gemma3Model,
         Gemma3TextModel,

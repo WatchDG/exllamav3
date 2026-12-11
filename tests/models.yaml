@@ -157,6 +157,13 @@ models:
     vram: 48
     notes: Mistral-Small-4-119B-2603 release (fp8); parity tests run its first layers
 
+  flung-hf:
+    path: flung-8b
+    tags: [hf_reference, flung, flow, attention, medium]
+    vram: 20
+    notes: FLUNG 8B release (bf16, native tensor names, bundled modeling_flung.py); transformers has no native
+      FLUNG class, so the parity test loads the checkpoint's own reference code
+
   lfm3-hf:
     path: lfm3-1.7b/hf
     tags: [hf_reference, lfm3, conv, attention, swa, small]
